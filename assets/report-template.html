@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>功能模块竞品分析 · 排版示例</title><style>
+:root {
+  --ink: #111;
+  --body: #484848;
+  --muted: #656565;
+  --gutter: max(24px, calc((100vw - 1200px) / 2));
+  --line: rgb(0 0 0 / 10%);
+  --case-card-background: #f1f6f9;
+
+  /* Typography roles are shared by the report, task diagram and appendix. */
+  --type-report: 3rem / 3.5rem;
+  --type-section: 2rem / 2.5rem;
+  --phase-line-height: 2rem;
+  --type-phase: 1.5rem / var(--phase-line-height);
+  --type-card: 1.25rem / 1.75rem;
+  --type-body: 1rem / 1.625rem;
+  --type-description: .875rem / 1.3125rem;
+  --type-label: .875rem / 1.25rem;
+  --type-note: .75rem / 1.125rem;
+  --font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --chapter-nav-top: max(14px, env(safe-area-inset-top));
+  --chapter-nav-height: 54px;
+  font-family: var(--font-family);
+  color: var(--ink);
+}
+html { scroll-padding-top: calc(var(--chapter-nav-top) + var(--chapter-nav-height) + 8px); }
+* { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, figure { margin: 0; }
+body {
+  font: var(--weight-regular) var(--type-body) var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; }
+button { font: inherit; }
+button, summary { cursor: pointer; }
+img { display: block; }
+:focus-visible { outline: 2px solid #007b61; outline-offset: 3px; }
+[id] { scroll-margin-top: 24px; }
+.chapter-nav {
+  position: fixed;
+  inset: var(--chapter-nav-top) 0 auto;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 84%);
+  box-shadow: 0 4px 22px rgb(17 17 17 / 12%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 200ms ease-out, transform 200ms ease-out, visibility 200ms;
+}
+.chapter-nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.chapter-nav a, .chapter-highlight span {
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--chapter-nav-height) - 10px);
+  padding: 4px 18px;
+  border-radius: inherit;
+  color: var(--body);
+  font: var(--weight-medium) var(--type-label) var(--font-family);
+  text-align: center;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .chapter-nav a:hover { background: rgb(17 17 17 / 7%); }
+}
+.chapter-highlight {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: inherit;
+  gap: inherit;
+  padding: inherit;
+  background: var(--ink);
+  clip-path: inset(5px var(--chapter-pill-right, 100%) 5px var(--chapter-pill-left, 0px) round 999px);
+  pointer-events: none;
+}
+.chapter-highlight span {
+  color: #fff;
+}
+.chapter-nav.is-sliding .chapter-highlight {
+  transition: clip-path 300ms cubic-bezier(.22, 1, .36, 1);
+}
+.chapter-nav a:focus-visible { outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .chapter-nav, .chapter-nav.is-sliding .chapter-highlight { transition: none; }
+}
+.container { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+/* Desktop design from Figma frame 172:170. */
+.report-opening { background: linear-gradient(#abffff -3.4%, #fff 52.6%); }
+.hero { padding-top: 80px; }
+.hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 840px) auto;
+  justify-content: space-between;
+  align-items: start;
+  gap: 40px;
+  padding-bottom: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.hero-copy { display: grid; justify-items: start; gap: 16px; min-width: 0; }
+.hero-kicker {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #131313;
+  color: #fff;
+  font: var(--weight-semibold) var(--type-body) var(--font-family);
+}
+.title-suffix { white-space: nowrap; }
+h1 { font: var(--weight-semibold) var(--type-report) var(--font-family); }
+.hero-intro, .lead { color: var(--body); }
+.hero-date { color: #000; text-align: right; }
+.tasks, .solutions, .recommend, .appendix { padding-block: 64px; }
+.tasks { padding-top: 64px; }
+.solutions, .appendix { padding-top: 0; }
+.solutions .container, .appendix .container {
+  border-top: 1px solid var(--line);
+  padding-top: 64px;
+}
+.solutions .container { border-top-width: 1.5px; }
+h2 { font: var(--weight-semibold) var(--type-section) var(--font-family); }
+.tasks .lead, .recommend .lead { margin-top: 16px; }
+.task-matrix {
+  display: grid;
+  grid-template-rows: minmax(64px, auto) 34px minmax(82px, auto) 34px minmax(80px, auto);
+  grid-template-columns: 108px repeat(var(--task-count, 3), minmax(0, 1fr));
+  column-gap: 20px;
+  margin-top: 48px;
+  align-items: stretch;
+}
+.task-labels, .journey {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 5;
+  min-width: 0;
+}
+.task-label { align-self: center; }
+.task-label, .mobile-label { font: var(--weight-semibold) var(--type-label) var(--font-family); }
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 10px 18px;
+  color: #fff;
+  text-decoration: none;
+  font: var(--weight-semibold) 1.125rem / 1.75rem var(--font-family);
+  text-align: center;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 8px;
+  background: #000;
+  pointer-events: none;
+}
+@media screen and (min-width: 1240px) {
+  /* The notch and tip extend into the column gap by the same amount. */
+  .journey:not(:nth-child(2)) .stage::before { inset-inline-start: -6px; }
+  .journey:not(:last-child) .stage::before { inset-inline-end: -6px; }
+  .journey:nth-child(2) .stage::before {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+  }
+  .journey:not(:nth-child(2)):not(:last-child) .stage::before {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%);
+  }
+  .journey:last-child .stage::before {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);
+  }
+}
+
+.stage:hover { opacity: .84; }
+.down { display: grid; place-items: center; }
+.question, .goal {
+  display: grid;
+  place-items: center;
+  min-height: 74px;
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: 12px;
+  font: var(--weight-regular) var(--type-description) var(--font-family);
+}
+.question { background: #f0f5f9; }
+.goal {
+  background: #e4ffff;
+  border: 1px solid #cdefef;
+  color: #007171;
+  font: var(--weight-semibold) 1rem / 1.3125rem var(--font-family);
+}
+.mobile-label { display: none; }
+.method-group header .lead, .card-header p {
+  font: var(--weight-regular) var(--type-description) var(--font-family);
+  color: var(--muted);
+}
+.solutions { background: #fff; overflow: clip; container-type: inline-size; }
+.solutions .container {
+  --gutter: max(24px, calc((100cqw - 1200px) / 2));
+  display: grid;
+  gap: 48px;
+}
+.stage-section { display: grid; gap: 40px; min-width: 0; }
+.stage-section + .stage-section { border-top: 1px solid var(--line); padding-top: 48px; gap: 48px; }
+.stage-intro { display: grid; gap: 16px; }
+.stage-intro h3 { font: var(--weight-semibold) var(--type-phase) var(--font-family); }
+.method-group { display: grid; gap: 24px; min-width: 0; }
+.method-group header { display: grid; gap: 8px; }
+.method-group header h4 { font: var(--weight-semibold) var(--type-card) var(--font-family); }
+.rail { min-width: 0; overflow-x: auto; scrollbar-color: #b8bec7 transparent; }
+.method-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  margin: -4px 0 -12px -4px;
+  padding: 4px 4px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--case-card-background) transparent;
+}
+@media screen {
+  .method-rail.has-inset-scrollbar { scrollbar-width: none; }
+  .method-scrollbar {
+    position: relative;
+    height: 16px;
+    margin-top: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out;
+  }
+  .method-scrollbar.is-visible { opacity: 1; transition-duration: 0ms; }
+  .method-scrollbar::before, .method-scrollbar-thumb::before {
+    content: "";
+    position: absolute;
+    inset: 6.5px 0;
+    border-radius: 2px;
+    background: #edf0f2;
+  }
+  .method-scrollbar-thumb {
+    position: absolute;
+    inset: 0 auto 0 0;
+    cursor: grab;
+    touch-action: none;
+  }
+  .method-scrollbar-thumb::before { background: #cdd4d8; }
+  .method-scrollbar.is-visible .method-scrollbar-thumb { pointer-events: auto; }
+  .method-scrollbar-thumb:active { cursor: grabbing; }
+  @media (prefers-reduced-motion: reduce) {
+    .method-scrollbar { transition: none; }
+  }
+}
+.method-rail.bleed { margin-inline-end: calc(-1 * var(--gutter)); padding-inline-end: var(--gutter); }
+.method-rail.is-dragging { cursor: grabbing; user-select: none; }
+.card {
+  flex: none;
+  width: calc(var(--content-width) + 72px);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 36px;
+  border-radius: 20px;
+  background: var(--case-card-background);
+}
+.card-header { display: grid; align-content: start; gap: 8px; }
+.card-title, .advice h3 {
+  font: var(--weight-semibold) var(--type-card) var(--font-family);
+  text-wrap: balance;
+}
+.card-title .keep-together { white-space: nowrap; }
+@media screen and (max-width: 360px) {
+  .card-title {
+    font-size: 1rem;
+    margin-inline-end: -16px;
+  }
+}
+.recommendation-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 8px;
+  padding: 2px 7px;
+  border: 1px solid #bae5e6;
+  border-radius: 6px;
+  background: #e1f7f7;
+  color: #006c70;
+  font: var(--weight-semibold) var(--type-note) var(--font-family);
+  vertical-align: .28em;
+  white-space: nowrap;
+}
+.cases { display: flex; gap: 24px; flex: 1; }
+.case { flex: none; width: var(--case-width); display: flex; flex-direction: column; gap: 28px; }
+.brand {
+  display: grid;
+  place-items: center;
+  min-height: 28px;
+  border-radius: 99px;
+  background: #000;
+  color: white;
+  padding: 4px 8px;
+  text-align: center;
+  font: var(--weight-medium) var(--type-label) var(--font-family);
+}
+.shots { display: flex; gap: 8px; margin-top: 12px; }
+.shot {
+  position: relative;
+  flex: none;
+  width: var(--shot-width);
+  height: 360px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px #a8aeb31a;
+}
+.shot::after { content: ""; position: absolute; inset: 0; border: 1px solid #f2f3f4; border-radius: inherit; pointer-events: none; }
+.shot-source { display: block; width: 100%; height: 100%; }
+.shot-source:focus-visible { outline-offset: -3px; }
+.shot-image { width: 100%; height: 100%; object-fit: contain; }
+.shot-focus {
+  --focus-red: #d71920;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  pointer-events: none;
+}
+.shot-focus.box {
+  width: var(--w);
+  height: var(--h);
+  border: 2px solid var(--focus-red);
+  border-radius: 3px;
+}
+.shot-focus.arrow {
+  width: 24px;
+  height: 12px;
+  transform: translate(-100%, -50%);
+  filter: drop-shadow(0 0 1px #fff);
+}
+.shot-focus.arrow::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--focus-red);
+  clip-path: polygon(0 40%, 65% 40%, 65% 0, 100% 50%, 65% 100%, 65% 60%, 0 60%);
+}
+.analysis { display: flex; flex: 1; flex-direction: column; justify-content: space-between; align-items: start; gap: 16px; color: var(--body); }
+.analysis strong { display: block; margin-bottom: 8px; color: var(--ink); font-weight: var(--weight-semibold); }
+.appendix-link, .advice a { font: var(--weight-regular) var(--type-label) var(--font-family); color: var(--muted); text-underline-offset: 2px; }
+.recommend { background: linear-gradient(#afffff, #f7f8fa); border-radius: 64px 64px 0 0; }
+.advice-list { margin-top: 36px; display: grid; grid-template-columns: repeat(var(--task-count, 3), minmax(0, 1fr)); gap: 18px; }
+.advice {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 262px;
+  border-radius: 12px;
+  background: #fff;
+  padding: 28px;
+}
+.advice a { align-self: flex-start; margin-top: auto; }
+.advice p { color: var(--body); }
+.appendix { background: #f7f8fa; }
+.appendix h2 { margin-bottom: 40px; }
+.product-evidence {
+  --appendix-card-inset: 36px;
+  position: relative;
+  margin-top: 12px;
+  background: white;
+  border-radius: 14px;
+}
+.appendix h2 + .product-evidence { margin-top: 0; }
+.product-evidence summary { list-style: none; display: flex; gap: 16px; align-items: center; min-height: 58px; padding: 16px var(--appendix-card-inset); }
+.product-evidence summary::-webkit-details-marker { display: none; }
+.product-evidence summary strong { font-weight: var(--weight-semibold); }
+.source-docs a { font: var(--weight-regular) var(--type-label) var(--font-family); color: var(--muted); }
+.hero-date, .product-evidence summary span, .source-docs summary, .full-evidence figcaption {
+  font: var(--weight-regular) var(--type-note) var(--font-family);
+}
+.product-evidence summary span, .source-docs { color: var(--muted); }
+.product-evidence summary::after { content: "+"; flex: 0 0 1em; margin-left: auto; text-align: right; color: var(--muted); }
+.product-evidence[open] summary::after { content: "−"; }
+.product-evidence[open] { padding-bottom: 24px; }
+.appendix-gallery {
+  --appendix-shot-height: 480px;
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  margin: 8px var(--appendix-card-inset) 0;
+  overflow-y: hidden;
+}
+.full-evidence { position: relative; flex: none; width: calc(var(--appendix-shot-height) * var(--full-page-viewport-ratio, 412 / 839)); }
+.full-evidence-label, .key-evidence h3 { display: block; margin-bottom: 12px; font: var(--weight-semibold) var(--type-label) var(--font-family); }
+.full-page-view { height: var(--appendix-shot-height); overflow: hidden auto; border-radius: 8px; background: #f6f6f4; }
+.full-page-view img { width: 100%; height: auto; }
+.key-evidence { flex: none; }
+.key-states { display: flex; gap: 12px; }
+.key-states .state { position: relative; display: flex; flex-direction: column; width: min-content; }
+.key-states img { height: var(--appendix-shot-height); width: auto; border-radius: 8px; }
+.appendix-gap { padding: 0 var(--appendix-card-inset); color: var(--muted); font: var(--type-note) var(--font-family); }
+.appendix-note, .key-states figcaption, .full-evidence figcaption:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.full-evidence figcaption:focus-within {
+  position: absolute;
+  inset: auto 4px 4px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 4px;
+  color: var(--muted);
+}
+.source-docs { margin-top: 12px; }
+@media (max-width: 1239px) {
+  .stage { background: #000; border-radius: 10px; }
+  .task-matrix { grid-template-columns: 84px repeat(3, minmax(0, 1fr)); column-gap: 12px; }
+}
+@media (max-width: 760px) {
+  :root { --chapter-nav-top: max(10px, env(safe-area-inset-top)); }
+  .chapter-nav a, .chapter-highlight span {
+    padding-inline: clamp(5px, calc((100vw - 285px) / 7.5), 14px);
+    font-size: .8125rem;
+  }
+  .hero { padding-top: 32px; }
+  .hero .container { grid-template-columns: 1fr; gap: 20px; padding-bottom: 32px; }
+  .hero-date { grid-row: 1; text-align: left; }
+  :root {
+    --type-report: 2rem / 2.5rem;
+    --type-section: 1.625rem / 2.125rem;
+    --phase-line-height: 1.875rem;
+    --type-phase: 1.375rem / var(--phase-line-height);
+    --type-card: 1.125rem / 1.625rem;
+    --type-description: .875rem / 1.375rem;
+  }
+  .tasks, .solutions, .recommend, .appendix { padding-block: 40px; }
+  .solutions, .appendix { padding-top: 0; }
+  .solutions .container, .appendix .container { padding-top: 40px; }
+  .recommend { border-radius: 28px 28px 0 0; }
+  .solutions .container, .stage-section, .stage-section + .stage-section { gap: 30px; }
+  .stage-section + .stage-section { padding-top: 30px; }
+  .task-matrix { display: flex; flex-direction: column; gap: 20px; margin-top: 24px; }
+  .task-labels { display: none; }
+  .journey { display: flex; flex-direction: column; }
+  .down { min-height: 34px; }
+  .stage, .question, .goal { min-height: 0; }
+  .stage { justify-content: start; min-height: 44px; text-align: left; }
+  .question, .goal { place-items: start; row-gap: 4px; text-align: left; }
+  .mobile-label { display: block; }
+  .method-rail { margin-inline-end: -24px; padding-inline-end: 24px; }
+  .card { width: auto; max-width: calc(100vw - 48px); padding: 22px; gap: 20px; }
+  .cases { flex-direction: column; gap: 24px; }
+  .case { width: min(var(--case-width), calc(100vw - 92px)); gap: 20px; }
+  .shots { overflow-x: auto; padding-bottom: 4px; }
+  .advice-list { grid-template-columns: 1fr; margin-top: 24px; }
+  .advice { min-height: auto; padding: 22px; }
+  .appendix h2 { margin-bottom: 32px; }
+  .appendix-gallery { --appendix-shot-height: 390px; }
+  .product-evidence { --appendix-card-inset: 14px; }
+  .product-evidence summary { gap: 8px; }
+}
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  * { print-color-adjust: exact; }
+  .container { width: 100%; }
+  .hero { padding-top: 24px; }
+  .hero .container { padding-bottom: 24px; }
+  .chapter-nav, .appendix-link, .appendix, .advice a, .method-scrollbar { display: none; }
+  .tasks, .solutions, .recommend { padding-block: 24px; }
+  .solutions { background: white; overflow: visible; }
+  .solutions .container { gap: 24px; }
+  .stage-section + .stage-section { padding-top: 24px; gap: 24px; }
+  .method-rail, .method-rail.bleed { display: grid; gap: 16px; overflow: visible; margin: 0; padding: 0; }
+  .card { break-inside: avoid; width: 100%; max-width: none; box-shadow: none; border: 1px solid var(--line); padding: 20px; gap: 16px; }
+  .cases { flex-flow: row wrap; gap: 16px; }
+  .case { flex: 1; width: auto; min-width: 250px; gap: 14px; }
+  .shot { height: 216px; width: calc(var(--shot-width) * .6); box-shadow: none; }
+  .shots { overflow: visible; }
+  h2, h3, h4, .stage-intro, .method-group header { break-after: avoid; }
+  .stage { background: #000; border-radius: 9px; }
+  .stage::before { display: none; }
+}
+
+/* The sticky marker is bounded by its own stage. The rail, not the section, scrolls horizontally. */
+.solutions { overflow: visible; }
+.solutions-timeline {
+  --timeline-column: clamp(100px, 10vw, 144px);
+  --timeline-gap: 24px;
+  --timeline-stage-gap: 72px;
+  --timeline-dot-size: 24px;
+  --timeline-dot-core: 10px;
+  --timeline-pin-top: calc(var(--chapter-nav-top) + var(--chapter-nav-height) + 26px);
+  --timeline-number-color: #00a6a9;
+  --timeline-track-color: #cdefef;
+  position: relative;
+}
+.timeline-track {
+  position: absolute;
+  inset: 0 auto 0 calc((var(--timeline-dot-size) - 2px) / 2);
+  width: 2px;
+  background: linear-gradient(to bottom, transparent 0%, var(--timeline-track-color) 50%, transparent 99%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  pointer-events: none;
+}
+.timeline-progress {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, var(--timeline-number-color), color-mix(in srgb, var(--timeline-number-color) 50%, transparent), transparent);
+  opacity: var(--timeline-progress-opacity, 0);
+  transform: scaleY(var(--timeline-progress, 0));
+  transform-origin: top;
+}
+.solutions-timeline .stage-section {
+  display: grid;
+  grid-template-columns: var(--timeline-column) minmax(0, 1fr);
+  gap: var(--timeline-gap);
+}
+.solutions-timeline .stage-section + .stage-section {
+  border: 0;
+  padding-top: 0;
+  margin-top: var(--timeline-stage-gap);
+}
+.stage-marker {
+  position: sticky;
+  top: var(--timeline-pin-top);
+  z-index: 1;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--phase-line-height);
+  margin-bottom: 24px;
+  color: var(--timeline-number-color);
+}
+.stage-marker::before {
+  content: "";
+  box-sizing: border-box;
+  flex: 0 0 var(--timeline-dot-size);
+  height: var(--timeline-dot-size);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--timeline-track-color) calc(var(--timeline-dot-core) / 2), rgb(255 255 255 / 75%) calc(var(--timeline-dot-core) / 2));
+  box-shadow: 0 0 0 1px var(--timeline-track-color);
+}
+.stage-number {
+  font: var(--weight-semibold) 3.25rem / 1 var(--font-family);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+.stage-content, .solutions-timeline .method-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stage-content { gap: 40px; }
+.stage-section + .stage-section .stage-content { position: relative; }
+.stage-section + .stage-section .stage-content::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--timeline-stage-gap) / -2) 0 auto;
+  border-top: 1px solid var(--line);
+}
+@media screen and (min-width: 761px) {
+  #task-choose .card { min-height: 766px; }
+  #task-buy .card { min-height: 794px; }
+}
+@media (max-width: 760px) {
+  .solutions-timeline {
+    --timeline-column: 40px;
+    --timeline-gap: 12px;
+    --timeline-stage-gap: 56px;
+    --timeline-dot-size: 12px;
+    --timeline-dot-core: 5px;
+    --timeline-pin-top: calc(var(--chapter-nav-top) + var(--chapter-nav-height) + 12px);
+  }
+  .stage-marker { gap: 5px; margin-bottom: 16px; }
+  .stage-number { font-size: 1.25rem; }
+  .stage-content { gap: 30px; }
+  .solutions-timeline .card { width: calc(var(--content-width) + 44px); max-width: 100%; }
+  .solutions-timeline .case { width: min(var(--case-width), 100%); }
+}
+@media print {
+  .report-opening { break-after: page; background: white; }
+  .hero { padding-top: 0; }
+  .hero .container { padding-bottom: 16px; }
+  .tasks { padding-block: 20px 0; }
+  .task-matrix {
+    display: grid;
+    grid-template-columns: 76px repeat(var(--task-count, 3), minmax(0, 1fr));
+    grid-template-rows: minmax(44px, auto) 32px minmax(56px, auto) 32px minmax(56px, auto);
+    gap: 0 12px;
+    margin-top: 20px;
+    break-inside: avoid;
+  }
+  .task-labels, .journey { display: grid; }
+  .stage { justify-content: center; text-align: center; }
+  .question, .goal { min-height: 0; place-items: center; text-align: center; }
+  .mobile-label { display: none; }
+  .advice a { display: inline; }
+  .solutions { padding-block: 0; }
+  .solutions .container { padding-top: 0; border: 0; }
+  .solutions-timeline .stage-section { display: block; }
+  .solutions-timeline .stage-section + .stage-section { margin-top: 24px; }
+  .stage-section + .stage-section .stage-content::before { display: none; }
+  .solutions .container, .stage-content, .method-group { display: block; }
+  .solutions h2, .stage-intro, .method-group header:not(.card-header) { margin-bottom: 16px; }
+  .method-rail, .method-rail.bleed { display: block; }
+  .method-rail .card { break-inside: avoid; }
+  .method-rail .card + .card { break-before: page; }
+  .stage-section + .stage-section, .method-group + .method-group, .recommend { break-before: page; }
+  .card { padding: 14px 18px; gap: 14px; }
+  .card-header { margin: 0; }
+  .cases { flex-direction: row; flex-wrap: wrap; }
+  .case { min-width: 0; gap: 10px; }
+  .analysis { font: var(--weight-regular) .875rem / 1.35 var(--font-family); }
+  .stage-intro { gap: 8px; }
+  .advice-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .advice { min-height: 0; break-inside: avoid; }
+  .timeline-track { display: none; }
+  .stage-marker { display: none; }
+}
+</style></head>
+<body>
+<nav class="chapter-nav" aria-label="报告章节"><a href="#user-tasks" aria-current="location">用户决策任务</a><a href="#competitive-solutions">竞品解法</a><a href="#design-direction">设计方向</a><a href="#competitor-evidence">附录</a></nav>
+<!-- 本文件为公开排版模板。所有占位图片、案例、来源位置、日期和文案均须在正式研究中替换。占位图不得计入证据或作为真实界面交付。 -->
+<main><div class="report-opening"><header class="hero"><div class="container"><div class="hero-copy"><p class="hero-kicker">排版示例 · 不含真实取证</p><h1>功能模块体验 · 竞品分析</h1><p class="hero-intro">此模板以通用筛选场景演示报告结构。所有案例名称、文案和图片均为占位内容，用于展示任务、做法、取舍与证据的组织方式，不代表已完成研究。</p></div><p class="hero-date">报告日期：生成时填写实际日期</p></div></header>
+<section class="tasks" id="user-tasks" tabindex="-1" aria-labelledby="tasks-heading"><div class="container"><h2 id="tasks-heading">用户决策任务</h2><p class="lead">示例任务：确认条件、调整范围、核对结果。正式研究按当前用户任务改写，存在往返、跳过或并行时按实际关系表达。</p><div class="task-matrix" style="--task-count:3"><div class="task-labels" aria-hidden="true"><span class="task-label">阶段任务</span><span></span><span class="task-label">用户问题</span><span></span><span class="task-label">体验目标</span></div><div class="journey"><a href="#task-conditions" class="stage"><span>01 确认筛选条件</span></a>
+<span class="down" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgNHYxNW0tNi02IDYgNiA2LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0OTU5ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=" alt=""></span><p class="question"><span class="mobile-label">用户问题</span>“哪些条件与我的需求有关？”</p>
+<span class="down" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgNHYxNW0tNi02IDYgNiA2LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0OTU5ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=" alt=""></span><p class="goal"><span class="mobile-label">体验目标</span>找到并理解与需求相关的条件</p></div><div class="journey"><a href="#task-selection" class="stage"><span>02 调整筛选范围</span></a>
+<span class="down" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgNHYxNW0tNi02IDYgNiA2LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0OTU5ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=" alt=""></span><p class="question"><span class="mobile-label">用户问题</span>“选中后还能怎样调整？”</p>
+<span class="down" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgNHYxNW0tNi02IDYgNiA2LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0OTU5ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=" alt=""></span><p class="goal"><span class="mobile-label">体验目标</span>清楚当前选择并能方便地修改</p></div><div class="journey"><a href="#task-results" class="stage"><span>03 核对筛选结果</span></a>
+<span class="down" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgNHYxNW0tNi02IDYgNiA2LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0OTU5ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=" alt=""></span><p class="question"><span class="mobile-label">用户问题</span>“这些结果符合我的条件吗？”</p>
+<span class="down" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgNHYxNW0tNi02IDYgNiA2LTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg0OTU5ZCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48L3N2Zz4=" alt=""></span><p class="goal"><span class="mobile-label">体验目标</span>看清结果与条件的关系并决定下一步</p></div></div></div></section></div>
+<section class="solutions" id="competitive-solutions" tabindex="-1" aria-labelledby="solutions-heading"><div class="container"><h2 id="solutions-heading">竞品解法</h2><div class="solutions-timeline"><div class="timeline-track" aria-hidden="true"><div class="timeline-progress"></div></div><section class="stage-section" id="task-conditions" aria-labelledby="task-conditions-heading"><div class="stage-marker" aria-hidden="true"><span class="stage-number">01</span></div>
+<div class="stage-content"><header class="stage-intro"><h3 id="task-conditions-heading">确认筛选条件</h3><p class="lead">此处交代本轮研究中与该任务有关的情境和判断。下列标题仅用于演示横向对照，正式研究按实际证据选择案例和做法。</p></header>
+<div class="rail method-rail" role="region" aria-label="确认筛选条件的做法对照" tabindex="0"><article class="card" id="method-conditions-1" style="--content-width:420px">
+<header class="card-header"><h4 class="card-title">直接展示常用条件</h4></header>
+<div class="cases"><section class="case" style="--case-width:420px" aria-label="案例 A（占位）">
+<div class="evidence"><p class="brand">案例 A（占位）</p><div class="shots"><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-a" aria-label="查看案例 A 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBBIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 A 的排版占位图，不是真实界面"></a><span class="shot-focus box" style="--x:8%;--y:35%;--w:84%;--h:28%" aria-hidden="true"></span></figure><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-a" aria-label="查看案例 A 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBBIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 A 的排版占位图，不是真实界面"></a></figure></div></div>
+<div class="analysis"><div><strong>适用条件和归因</strong><p>此处填写本轮可观察的做法、对应依据、适用情境和代价。成因未被证实时注明推断，再说明当前业务借鉴所需的前提。此文案仅演示内容位置，不构成研究结论。</p></div><a class="appendix-link" href="#product-a">查看案例 A 完整界面（占位）</a></div>
+</section></div></article><article class="card" id="method-conditions-2" style="--content-width:420px">
+<header class="card-header"><h4 class="card-title">分组展示筛选条件</h4></header>
+<div class="cases"><section class="case" style="--case-width:420px" aria-label="案例 B（占位）">
+<div class="evidence"><p class="brand">案例 B（占位）</p><div class="shots"><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-b" aria-label="查看案例 B 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBCIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 B 的排版占位图，不是真实界面"></a><span class="shot-focus box" style="--x:8%;--y:35%;--w:84%;--h:28%" aria-hidden="true"></span></figure><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-b" aria-label="查看案例 B 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBCIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 B 的排版占位图，不是真实界面"></a></figure></div></div>
+<div class="analysis"><div><strong>适用条件和归因</strong><p>此处填写本轮可观察的做法、对应依据、适用情境和代价。成因未被证实时注明推断，再说明当前业务借鉴所需的前提。此文案仅演示内容位置，不构成研究结论。</p></div><a class="appendix-link" href="#product-b">查看案例 B 完整界面（占位）</a></div>
+</section></div></article></div></div></section><section class="stage-section" id="task-selection" aria-labelledby="task-selection-heading"><div class="stage-marker" aria-hidden="true"><span class="stage-number">02</span></div>
+<div class="stage-content"><header class="stage-intro"><h3 id="task-selection-heading">调整筛选范围</h3><p class="lead">此处交代本轮研究中与该任务有关的情境和判断。下列标题仅用于演示横向对照，正式研究按实际证据选择案例和做法。</p></header>
+<div class="rail method-rail" role="region" aria-label="调整筛选范围的做法对照" tabindex="0"><article class="card" id="method-selection-1" style="--content-width:420px">
+<header class="card-header"><h4 class="card-title">选择后立即更新结果</h4></header>
+<div class="cases"><section class="case" style="--case-width:420px" aria-label="案例 A（占位）">
+<div class="evidence"><p class="brand">案例 A（占位）</p><div class="shots"><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-a" aria-label="查看案例 A 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBBIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 A 的排版占位图，不是真实界面"></a><span class="shot-focus box" style="--x:8%;--y:35%;--w:84%;--h:28%" aria-hidden="true"></span></figure><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-a" aria-label="查看案例 A 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBBIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 A 的排版占位图，不是真实界面"></a></figure></div></div>
+<div class="analysis"><div><strong>适用条件和归因</strong><p>此处填写本轮可观察的做法、对应依据、适用情境和代价。成因未被证实时注明推断，再说明当前业务借鉴所需的前提。此文案仅演示内容位置，不构成研究结论。</p></div><a class="appendix-link" href="#product-a">查看案例 A 完整界面（占位）</a></div>
+</section></div></article><article class="card" id="method-selection-2" style="--content-width:420px">
+<header class="card-header"><h4 class="card-title">确认后统一更新结果</h4></header>
+<div class="cases"><section class="case" style="--case-width:420px" aria-label="案例 B（占位）">
+<div class="evidence"><p class="brand">案例 B（占位）</p><div class="shots"><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-b" aria-label="查看案例 B 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBCIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 B 的排版占位图，不是真实界面"></a><span class="shot-focus box" style="--x:8%;--y:35%;--w:84%;--h:28%" aria-hidden="true"></span></figure><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-b" aria-label="查看案例 B 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBCIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 B 的排版占位图，不是真实界面"></a></figure></div></div>
+<div class="analysis"><div><strong>适用条件和归因</strong><p>此处填写本轮可观察的做法、对应依据、适用情境和代价。成因未被证实时注明推断，再说明当前业务借鉴所需的前提。此文案仅演示内容位置，不构成研究结论。</p></div><a class="appendix-link" href="#product-b">查看案例 B 完整界面（占位）</a></div>
+</section></div></article></div></div></section><section class="stage-section" id="task-results" aria-labelledby="task-results-heading"><div class="stage-marker" aria-hidden="true"><span class="stage-number">03</span></div>
+<div class="stage-content"><header class="stage-intro"><h3 id="task-results-heading">核对筛选结果</h3><p class="lead">此处交代本轮研究中与该任务有关的情境和判断。下列标题仅用于演示横向对照，正式研究按实际证据选择案例和做法。</p></header>
+<div class="rail method-rail" role="region" aria-label="核对筛选结果的做法对照" tabindex="0"><article class="card" id="method-results-1" style="--content-width:420px">
+<header class="card-header"><h4 class="card-title">在结果区保留已选条件</h4></header>
+<div class="cases"><section class="case" style="--case-width:420px" aria-label="案例 A（占位）">
+<div class="evidence"><p class="brand">案例 A（占位）</p><div class="shots"><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-a" aria-label="查看案例 A 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBBIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 A 的排版占位图，不是真实界面"></a><span class="shot-focus box" style="--x:8%;--y:35%;--w:84%;--h:28%" aria-hidden="true"></span></figure><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-a" aria-label="查看案例 A 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBBIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 A 的排版占位图，不是真实界面"></a></figure></div></div>
+<div class="analysis"><div><strong>适用条件和归因</strong><p>此处填写本轮可观察的做法、对应依据、适用情境和代价。成因未被证实时注明推断，再说明当前业务借鉴所需的前提。此文案仅演示内容位置，不构成研究结论。</p></div><a class="appendix-link" href="#product-a">查看案例 A 完整界面（占位）</a></div>
+</section></div></article><article class="card" id="method-results-2" style="--content-width:420px">
+<header class="card-header"><h4 class="card-title">在条件入口汇总选择状态</h4></header>
+<div class="cases"><section class="case" style="--case-width:420px" aria-label="案例 B（占位）">
+<div class="evidence"><p class="brand">案例 B（占位）</p><div class="shots"><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-b" aria-label="查看案例 B 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBCIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 B 的排版占位图，不是真实界面"></a><span class="shot-focus box" style="--x:8%;--y:35%;--w:84%;--h:28%" aria-hidden="true"></span></figure><figure class="shot" style="--shot-width:180px"><a class="shot-source" href="#product-b" aria-label="查看案例 B 的占位证据"><img class="shot-image" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuahiOS+iyBCIMK3IOWFs+mUrueKtuaAgeWNoOS9jTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="案例 B 的排版占位图，不是真实界面"></a></figure></div></div>
+<div class="analysis"><div><strong>适用条件和归因</strong><p>此处填写本轮可观察的做法、对应依据、适用情境和代价。成因未被证实时注明推断，再说明当前业务借鉴所需的前提。此文案仅演示内容位置，不构成研究结论。</p></div><a class="appendix-link" href="#product-b">查看案例 B 完整界面（占位）</a></div>
+</section></div></article></div></div></section></div></div></section>
+<section class="recommend" id="design-direction" tabindex="-1" aria-labelledby="direction-heading"><div class="container"><h2 id="direction-heading">设计方向</h2><p class="lead">此处说明当前模块优先帮助用户完成什么判断，再按任务写清设计选择。以下仅演示排版，不预设首选方案。</p><div class="advice-list"><article class="advice"><h3>01 确认筛选条件</h3><p>根据当前业务和本轮证据填写具体取舍、适用前提及用户影响；有证据支持首选时再在对应做法上添加推荐标记。</p><a href="#task-conditions">查看支撑本项取舍的案例</a></article><article class="advice"><h3>02 调整筛选范围</h3><p>根据当前业务和本轮证据填写具体取舍、适用前提及用户影响；有证据支持首选时再在对应做法上添加推荐标记。</p><a href="#task-selection">查看支撑本项取舍的案例</a></article><article class="advice"><h3>03 核对筛选结果</h3><p>根据当前业务和本轮证据填写具体取舍、适用前提及用户影响；有证据支持首选时再在对应做法上添加推荐标记。</p><a href="#task-results">查看支撑本项取舍的案例</a></article></div></div></section>
+<section class="appendix" id="competitor-evidence" tabindex="-1" aria-labelledby="appendix-heading"><div class="container"><h2 id="appendix-heading">附录</h2><details class="product-evidence" id="product-a"><summary><strong>案例 A（占位）</strong><span>证据排版示例</span></summary>
+<div class="appendix-gallery rail" role="region" aria-label="案例 A 占位证据" tabindex="0">
+<figure class="full-evidence"><span class="full-evidence-label">整页图位置（占位）</span><div class="full-page-view" tabindex="0" role="region" aria-label="案例 A 整页占位图，可滚动"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwMCIgdmlld0JveD0iMCAwIDQwMCAxNjAwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxNjAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9IjE1NjgiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTNiM2JiIiBzdHJva2UtZGFzaGFycmF5PSI4IDgiLz4KPGcgZmlsbD0iIzUyNjI2YSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjIwMCIgeT0iNzU1IiBmb250LXNpemU9IjIzIj7mjpLniYjljaDkvY0gwrcg6Z2e55yf5a6e55WM6Z2iPC90ZXh0Pjx0ZXh0IHg9IjIwMCIgeT0iODAwIiBmb250LXNpemU9IjIwIj7mlbTpobXor4Hmja7ljaDkvY08L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI4NDIiIGZvbnQtc2l6ZT0iMTgiPueUn+aIkOaKpeWRiuaXtuabv+aNouS4uuecn+WunuivgeaNrjwvdGV4dD48L2c+PC9zdmc+" alt="整页证据的滚动窗口占位，不是真实长图"></div></figure>
+<div class="key-evidence"><h3>关键状态位置（占位）</h3><div class="key-states"><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuWFs+mUrueKtuaAgeS4gDwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="关键状态一的占位图"></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuWFs+mUrueKtuaAgeS6jDwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="关键状态二的占位图"></figure></div></div></div></details><details class="product-evidence" id="product-b"><summary><strong>案例 B（占位）</strong><span>证据排版示例</span></summary>
+<div class="appendix-gallery rail" role="region" aria-label="案例 B 占位证据" tabindex="0">
+<figure class="full-evidence"><span class="full-evidence-label">整页图位置（占位）</span><div class="full-page-view" tabindex="0" role="region" aria-label="案例 B 整页占位图，可滚动"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMTYwMCIgdmlld0JveD0iMCAwIDQwMCAxNjAwIj4KPHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxNjAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9IjE1NjgiIHJ4PSIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTNiM2JiIiBzdHJva2UtZGFzaGFycmF5PSI4IDgiLz4KPGcgZmlsbD0iIzUyNjI2YSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjx0ZXh0IHg9IjIwMCIgeT0iNzU1IiBmb250LXNpemU9IjIzIj7mjpLniYjljaDkvY0gwrcg6Z2e55yf5a6e55WM6Z2iPC90ZXh0Pjx0ZXh0IHg9IjIwMCIgeT0iODAwIiBmb250LXNpemU9IjIwIj7mlbTpobXor4Hmja7ljaDkvY08L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI4NDIiIGZvbnQtc2l6ZT0iMTgiPueUn+aIkOaKpeWRiuaXtuabv+aNouS4uuecn+WunuivgeaNrjwvdGV4dD48L2c+PC9zdmc+" alt="整页证据的滚动窗口占位，不是真实长图"></div></figure>
+<div class="key-evidence"><h3>关键状态位置（占位）</h3><div class="key-states"><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuWFs+mUrueKtuaAgeS4gDwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="关键状态一的占位图"></figure><figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgNDAwIDgwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZWRmMmY0Ii8+PHJlY3QgeD0iMTYiIHk9IjE2IiB3aWR0aD0iMzY4IiBoZWlnaHQ9Ijc2OCIgcng9IjEwIiBmaWxsPSJub25lIiBzdHJva2U9IiNhM2IzYmIiIHN0cm9rZS1kYXNoYXJyYXk9IjggOCIvPgo8ZyBmaWxsPSIjNTI2MjZhIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+PHRleHQgeD0iMjAwIiB5PSIzNTUiIGZvbnQtc2l6ZT0iMjMiPuaOkueJiOWNoOS9jSDCtyDpnZ7nnJ/lrp7nlYzpnaI8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjAiPuWFs+mUrueKtuaAgeS6jDwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQ0MiIgZm9udC1zaXplPSIxOCI+55Sf5oiQ5oql5ZGK5pe25pu/5o2i5Li655yf5a6e6K+B5o2uPC90ZXh0PjwvZz48L3N2Zz4=" alt="关键状态二的占位图"></figure></div></div></div></details></div></section></main>
+<script>
+const chapterNav = document.querySelector('.chapter-nav');
+const solutionsTimeline = document.querySelector('.solutions-timeline');
+const timelineTrack = solutionsTimeline?.querySelector('.timeline-track');
+const chapters = Array.from(chapterNav.querySelectorAll('a'), link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+}));
+const chapterHighlight = document.createElement('div');
+chapterHighlight.className = 'chapter-highlight';
+chapterHighlight.setAttribute('aria-hidden', 'true');
+for (const { link } of chapters) {
+  const label = document.createElement('span');
+  label.textContent = link.textContent;
+  chapterHighlight.append(label);
+}
+chapterNav.append(chapterHighlight);
+let currentChapter = chapters[0];
+let chapterFrame = 0;
+
+function positionChapterHighlight() {
+  const nav = chapterNav.getBoundingClientRect();
+  const tab = currentChapter.link.getBoundingClientRect();
+  chapterHighlight.style.setProperty('--chapter-pill-left', `${tab.left - nav.left}px`);
+  chapterHighlight.style.setProperty('--chapter-pill-right', `${nav.right - tab.right}px`);
+}
+
+function updateSolutionsTimeline() {
+  if (!timelineTrack) return;
+  const track = timelineTrack.getBoundingClientRect();
+  if (!track.height) return;
+  const startLine = window.innerHeight * 0.1;
+  const endLine = window.innerHeight * 0.5;
+  const progress = Math.max(0, Math.min(1, (startLine - track.top) / (track.height + startLine - endLine)));
+  timelineTrack.style.setProperty('--timeline-progress', progress);
+  timelineTrack.style.setProperty('--timeline-progress-opacity', Math.min(progress / 0.1, 1));
+}
+
+function updateChapterNav() {
+  chapterFrame = 0;
+  updateSolutionsTimeline();
+  const readingLine = chapterNav.offsetTop + chapterNav.offsetHeight + 36;
+  const isVisible = chapters[0].section.getBoundingClientRect().top <= readingLine;
+  chapterNav.classList.toggle('is-sliding', isVisible && chapterNav.classList.contains('is-visible'));
+  chapterNav.classList.toggle('is-visible', isVisible);
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+  const nextChapter = atEnd
+    ? chapters[chapters.length - 1]
+    : chapters.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine) ?? chapters[0];
+  if (nextChapter === currentChapter) return;
+  currentChapter.link.removeAttribute('aria-current');
+  nextChapter.link.setAttribute('aria-current', 'location');
+  currentChapter = nextChapter;
+  positionChapterHighlight();
+}
+
+function scheduleChapterNav() {
+  if (!chapterFrame) chapterFrame = requestAnimationFrame(updateChapterNav);
+}
+
+window.addEventListener('scroll', scheduleChapterNav, { passive: true });
+window.addEventListener('resize', scheduleChapterNav);
+window.addEventListener('pageshow', scheduleChapterNav);
+if (window.ResizeObserver) {
+  const chapterNavResize = new ResizeObserver(() => {
+    positionChapterHighlight();
+    scheduleChapterNav();
+  });
+  chapterNavResize.observe(chapterNav);
+  if (solutionsTimeline) chapterNavResize.observe(solutionsTimeline);
+  for (const { link } of chapters) chapterNavResize.observe(link);
+}
+positionChapterHighlight();
+updateChapterNav();
+
+function openEvidence(id) {
+  const target = document.getElementById(id);
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+for (const link of document.querySelectorAll('.appendix-link')) {
+  link.addEventListener('click', () => openEvidence(link.hash.slice(1)));
+}
+window.addEventListener('hashchange', () => openEvidence(location.hash.slice(1)));
+openEvidence(location.hash.slice(1));
+
+function addInsetScrollbar(rail) {
+  const wrapper = document.createElement('div');
+  const scrollbar = document.createElement('div');
+  const thumb = document.createElement('div');
+  scrollbar.className = 'method-scrollbar';
+  scrollbar.setAttribute('aria-hidden', 'true');
+  thumb.className = 'method-scrollbar-thumb';
+  scrollbar.append(thumb);
+  rail.before(wrapper);
+  wrapper.append(rail, scrollbar);
+  rail.classList.add('has-inset-scrollbar');
+
+  let scrollDistance = 0;
+  let thumbTravel = 0;
+  let hideTimer;
+  let drag;
+
+  function updateThumb() {
+    const progress = Math.min(1, Math.max(0, rail.scrollLeft / scrollDistance));
+    thumb.style.transform = `translateX(${progress * thumbTravel}px)`;
+  }
+
+  function measure() {
+    scrollDistance = rail.scrollWidth - rail.clientWidth;
+    scrollbar.hidden = scrollDistance <= 0;
+    if (scrollbar.hidden) {
+      scrollbar.classList.remove('is-visible');
+      return;
+    }
+    const trackWidth = scrollbar.clientWidth;
+    const thumbWidth = Math.min(trackWidth, Math.max(28, trackWidth * rail.clientWidth / rail.scrollWidth));
+    thumbTravel = trackWidth - thumbWidth;
+    thumb.style.width = `${thumbWidth}px`;
+    updateThumb();
+  }
+
+  function hideAfterScroll() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => scrollbar.classList.remove('is-visible'), 450);
+  }
+
+  rail.addEventListener('scroll', () => {
+    if (scrollDistance <= 0) return;
+    updateThumb();
+    scrollbar.classList.add('is-visible');
+    if (!drag) hideAfterScroll();
+  }, { passive: true });
+
+  thumb.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || thumbTravel <= 0) return;
+    clearTimeout(hideTimer);
+    drag = { x: event.clientX, left: rail.scrollLeft };
+    thumb.setPointerCapture(event.pointerId);
+  });
+  thumb.addEventListener('pointermove', event => {
+    if (!drag || !thumb.hasPointerCapture(event.pointerId) || thumbTravel <= 0) return;
+    rail.scrollLeft = drag.left + (event.clientX - drag.x) * scrollDistance / thumbTravel;
+  });
+  thumb.addEventListener('lostpointercapture', () => {
+    drag = undefined;
+    hideAfterScroll();
+  });
+
+  const resize = new ResizeObserver(measure);
+  resize.observe(rail);
+  for (const card of rail.children) resize.observe(card);
+  measure();
+}
+
+for (const rail of document.querySelectorAll('.method-rail')) {
+  if (window.ResizeObserver) addInsetScrollbar(rail);
+}
+
+for (const rail of document.querySelectorAll('.method-rail, .appendix-gallery')) {
+  let start;
+  let suppressClick = false;
+  rail.addEventListener('pointerdown', event => {
+    suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 ||
+        event.target.closest('.analysis, .full-page-view, a:not(.shot-source, .key-states a)')) return;
+    if (rail.scrollWidth <= rail.clientWidth) return;
+    start = { id: event.pointerId, x: event.clientX, left: rail.scrollLeft };
+  });
+  rail.addEventListener('pointermove', event => {
+    if (!start || start.id !== event.pointerId || !(event.buttons & 1)) return;
+    const distance = event.clientX - start.x;
+    if (!rail.classList.contains('is-dragging')) {
+      if (Math.abs(distance) < 6) return;
+      rail.setPointerCapture(event.pointerId);
+      rail.classList.add('is-dragging');
+      suppressClick = true;
+    }
+    rail.scrollLeft = start.left - distance;
+  });
+  function endDrag() {
+    start = undefined;
+    rail.classList.remove('is-dragging');
+  }
+  rail.addEventListener('pointerup', endDrag);
+  rail.addEventListener('pointercancel', endDrag);
+  rail.addEventListener('lostpointercapture', endDrag);
+  rail.addEventListener('dragstart', event => {
+    if (start) event.preventDefault();
+  });
+  rail.addEventListener('click', event => {
+    if (!suppressClick || event.detail === 0) return;
+    event.preventDefault();
+    suppressClick = false;
+  }, true);
+}
+
+for (const rail of document.querySelectorAll('.rail')) {
+  rail.addEventListener('keydown', event => {
+    if (event.target !== rail || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    rail.scrollBy({left: rail.clientWidth * .8 * (event.key === 'ArrowLeft' ? -1 : 1)});
+  });
+}
+</script></body>
+</html>
